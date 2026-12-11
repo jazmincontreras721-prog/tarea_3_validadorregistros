@@ -40,4 +40,16 @@ En IntelliJ: Run > Run ValidadorRegistros
 | 6 | Ubicación vacía | INVÁLIDO por dato faltante |
 ## Diagrama de flujo
 
-![Diagrama](diagrama.png)
+```mermaid
+flowchart TD
+    A[INICIO] --> B[Crear arreglo RegistroSensor 6]
+    B --> C[Llenar 6 registros]
+    C --> D[Para cada registro llamar validar]
+    D --> E{¿Es VALIDO?}
+    E -- SI --> F[Contar como válido]
+    E -- NO --> G[Mostrar motivo de inválido]
+    F --> H[Imprimir resultado]
+    G --> H
+    H --> I[Mostrar Total validos: 2 de 6]
+    I --> J[FIN]
+
